@@ -70,8 +70,8 @@ Aras 端匯入的內容：
 ## 使用前要注意
 
 - `AutoCAD/bundle/PLM.bundle/bin/CADIntegration.lsp` 寫死從 `C:\Program Files\PLM\PLMIntegration_AutoCAD2015x64\` 載入 DLL，與上面「複製到 ApplicationPlugins」的安裝方式路徑不同。（待作者補充：這個 `.lsp` 是否還在使用）
-- `TLTC_SQLconnection.dll.config` 寫死了資料庫連線設定（主機、資料庫名稱、帳號密碼），部署前要改成自己的環境。
-- 匯入／匯出工具的 `config.xml` 寫死了 Aras 伺服器網址、帳號與 `imports.mf` 的本機路徑，使用前要改。
+- `TLTC_SQLconnection.dll.config` 的資料庫連線設定（`IP`、`dbname`、`admin`、`password`）是空的，部署前要填入自己的環境。
+- 匯入／匯出工具的 `config.xml` 寫死了 Aras 伺服器網址（內部 IP 已換成 `<內部IP>`）、帳號與 `imports.mf` 的本機路徑，使用前要改。
 - `CADIntegration_GetItemtypeDataBy` 會把用戶端傳入的 `field_name` 直接組進 SQL 字串，並暫時以 `Aras PLM` 身分執行，使用時要留意權限與輸入檢查。
-- 儲存庫中一併提交了執行時產生的檔案（`Log.txt`、`acad.err`、`plot.log`、匯入／匯出工具的 `log/`），以及 Autodesk、Aras、Oracle 等第三方的 DLL 和匯入工具執行檔。（待作者補充：這些第三方檔案是否可以公開散布）
+- 儲存庫中一併提交了 Autodesk、Aras、Oracle 等第三方的 DLL 和匯入工具執行檔。（待作者補充：這些第三方檔案是否可以公開散布）
 - `.pptx`、`.mp4`、`.msi` 等大型檔案直接放在 Git 中，clone 時要下載約 170 MB，需要一些時間。
